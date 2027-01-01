@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fbfaf9" />
+  <meta name="description" content="Riya Singh is a Software Engineer at Visa in Bengaluru, India, interested in scalable systems, backend engineering, and AI." />
+  <meta name="author" content="Riya Singh" />
+  <meta property="og:title" content="Riya Singh | Software Engineer" />
+  <meta property="og:description" content="Software Engineer at Visa, working across frontend applications, backend services, databases, and engineering tools." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <title>Riya Singh | Software Engineer</title>
+  <style>
+    /* Shared layout and spacing system */
+    :root {
+      --container:1120px;
+      --gutter:clamp(20px, 5vw, 56px);
+      --section-y:clamp(72px, 9vw, 112px);
+      --gap-sm:12px;
+      --gap-md:24px;
+      --gap-lg:40px;
+      --card:24px;
+      --radius-sm:6px;
+      --radius-md:10px;
+      --heading-xl:clamp(42px, 5vw, 68px);
+      --heading-lg:clamp(34px, 3.8vw, 48px);
+      --body:15px;
+      --nav-h:76px;
+    }
+
+    :root {
+      color-scheme: light;
+      --ink: #292625;
+      --muted: #77716d;
+      --paper: #fbfaf9;
+      --warm: #f4f1ef;
+      --accent: #deaab4;
+      --accent-deep: #a96d78;
+      --line: #e8e1dd;
+      --serif: Georgia, "Times New Roman", serif;
+      --shadow: 0 18px 50px rgba(72, 58, 50, .07);
+    }
+    * { box-sizing:border-box; }
+    html, body { margin:0; min-height:100%; background:var(--paper); }
+    body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color:var(--ink); }
+    section { scroll-margin-top:96px; }
+
+    html, body { overflow-x:hidden; }
+    html { scroll-padding-top:calc(var(--nav-h) + 20px); }
+    section[id] { scroll-margin-top:calc(var(--nav-h) + 20px); }
+
+    .skip-link { position:absolute; top:-80px; left:16px; z-index:500; padding:10px 14px; border-radius:6px; background:var(--ink); color:#fff; text-decoration:none; }
+    .skip-link:focus { top:12px; }
+    :focus-visible { outline:3px solid rgba(169,109,120,.55); outline-offset:3px; }
+
+    .site-nav {
+      position:fixed; inset:0 0 auto 0; z-index:100;
+      height:var(--nav-h); display:flex; align-items:center; justify-content:center;
+      padding:0 var(--gutter); background:rgba(251,250,249,.94);
+      border-bottom:1px solid rgba(232,225,221,.72); backdrop-filter:blur(14px);
+    }
+    .nav-links {
+      display:flex;
+      align-items:center;
+      width:auto;
+      justify-content:center;
+      gap:clamp(8px, 1.25vw, 18px);
+    }
+    .nav-links a {
+      color:#716965;
+      text-decoration:none;
+      font-size:12px;
+      font-weight:750;
+      transition:color .2s ease, background .2s ease;
+    }
+    .nav-links a:hover { color:#8f5d66; }
+    .nav-links a.active { color:#8f5d66; background:#f5dfe3; }
+
+    .hero {
+      max-width:var(--container);
+      height:calc(100svh - var(--nav-h));
+      min-height:620px;
+      margin:var(--nav-h) auto 0;
+      grid-template-columns:minmax(340px,430px) minmax(420px,1fr);
+      padding:32px 0 42px;
+    }
+    .hero .copy { position:relative; z-index:3; align-self:center; max-width:430px; }
+    .hero-role { margin:0 0 14px; color:#5e5753; font-size:13px; font-weight:700; }
+    .hero h1 {
+      margin:0; font-family:var(--serif); font-size:clamp(50px,5.2vw,72px);
+      line-height:.98; letter-spacing:-.055em; font-weight:800;
+    }
+    .hero h1 em { color:var(--ink); font-weight:700; }
+    .hero h1::after {
+      content:""; display:block; width:112px; height:6px; margin-top:8px;
+      border-radius:99px; background:var(--accent); transform:rotate(-1deg);
+    }
+    .hero-intro { max-width:390px; margin:20px 0 10px; font-size:20px; line-height:1.28; font-weight:780; }
+    .hero-support { max-width:390px; margin:0; color:#625b57; font-size:14.5px; line-height:1.55; }
+
+    .button {
+      display:inline-flex; align-items:center; justify-content:center; min-height:42px;
+      padding:0 18px; border:1px solid #e8d2d7; border-radius:999px;
+      background:#f4d9df; color:#513f43; text-decoration:none;
+      font-size:12px; font-weight:800; transition:transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .button.secondary { background:transparent; border-color:#ddd5d1; color:#625b57; }
+    .button:hover { transform:translateY(-2px); background:#edccd4; box-shadow:0 8px 20px rgba(158,112,123,.12); }
+    .button.secondary:hover { background:#fff; }
+
+    .social-link {
+      display:inline-flex; align-items:center; justify-content:center; border:1px solid #e4ddd9;
+      border-radius:50%; background:#fff; color:#655e5a; fill:currentColor;
+      text-decoration:none; transition:transform .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .social-link:hover { transform:translateY(-2px); color:var(--accent-deep); border-color:#dbaeb7; }
+
+    .character-wrap {
+      position:absolute; z-index:2; right:clamp(10px,4vw,70px); bottom:-1px;
+      width:min(43vw,500px); max-width:500px; pointer-events:none;
+    }
+    #character { display:block; width:100%; height:auto; aspect-ratio:437/384; }
+
+    .desk-shadow { position:absolute; left:18%; right:-8%; bottom:2%; height:20px; border-radius:50%; background:rgba(71,59,52,.08); filter:blur(12px); }
+
+    .section { position:relative; padding:var(--section-y) var(--gutter); }
+    .section.alt { background:#f7f4f2; }
+    .section-index { color:#9e777f; font-size:11px; line-height:1.2; font-weight:850; letter-spacing:.12em; text-transform:uppercase; }
+    .section-heading { display:grid; }
+    .section-title { margin:0; color:var(--ink); font-family:var(--serif); line-height:1.08; letter-spacing:-.025em; }
+    .section-lead { color:#77706c; font-size:14.5px; line-height:1.7; }
+
+    .about-grid, .experience-layout, .projects-grid, .achievement-grid, .contact-grid, .skills-grid { display:grid; }
+    .about-copy { max-width:680px; }
+    .about-copy p { margin:0 0 18px; color:#625b57; font-size:15.5px; line-height:1.78; }
+    .education { display:flex; flex-direction:column; gap:7px; margin-top:28px; padding:20px 22px; border-left:3px solid var(--accent); background:rgba(244,241,239,.8); }
+    .education strong { font-size:14px; }
+    .education span { color:#77706c; font-size:13px; line-height:1.5; }
+    .interest-title { margin:0 0 16px; font-family:var(--serif); font-size:21px; }
+    .interest-list { display:flex; flex-wrap:wrap; gap:8px; }
+    .interest-list span, .skill-group span, .tech-list span, .work-list span {
+      display:inline-flex; align-items:center; min-height:32px; padding:6px 10px;
+      border:1px solid #e5ded9; border-radius:999px; background:#fff;
+      color:#685f5b; font-size:11.5px; line-height:1.25;
+    }
+
+    .experience-layout { display:grid; }
+    .experience-summary { display:flex; flex-direction:column; gap:8px; }
+    .experience-summary strong { font-family:var(--serif); font-size:22px; }
+    .experience-summary span { color:#7b746f; font-size:12.5px; line-height:1.6; }
+    .timeline { display:flex; flex-direction:column; }
+    .experience-item { display:grid; position:relative; padding:0 0 36px; }
+    .experience-item + .experience-item { border-top:1px solid var(--line); padding-top:36px; }
+    .experience-date { color:#958984; font-size:11.5px; font-weight:750; }
+    .experience-body h3 { margin:0; font-family:var(--serif); font-size:21px; }
+    .experience-place { margin-top:5px; color:#817873; font-size:12.5px; }
+    .experience-body > p { margin:12px 0 14px; }
+    .status { display:inline-flex; align-items:center; min-height:26px; padding:4px 9px; border-radius:999px; background:#eee9e6; color:#736a66; font-size:10.5px; }
+    .status.ongoing { background:#f4dfe3; color:#8d5f69; }
+    details { margin-top:14px; }
+    details summary { cursor:pointer; color:#8f5d66; font-size:12.5px; font-weight:800; }
+    details summary::marker { color:#b18a92; }
+    details[open] summary { margin-bottom:12px; }
+    .work-list { display:flex; flex-wrap:wrap; gap:7px; }
+    .work-list span { background:#f9f7f6; }
+    .experience-body details ul { margin:10px 0 0; padding-left:18px; color:#625b57; font-size:13.5px; line-height:1.7; }
+
+    .skill-group { min-height:180px; padding:24px; border:1px solid var(--line); border-radius:10px; background:#fff; }
+    .skill-group strong { display:block; margin-bottom:18px; font-family:var(--serif); font-size:18px; }
+    .skill-group div { display:flex; flex-wrap:wrap; gap:7px; }
+
+    .study-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); max-width:var(--container); gap:18px; margin-inline:auto; }
+    .study-card { min-height:190px; padding:24px; border:1px solid var(--line); border-radius:10px; background:#fff; }
+    .study-card span { color:#a36f79; font-size:10.5px; font-weight:850; letter-spacing:.12em; }
+    .study-card h3 { margin:12px 0 9px; font-family:var(--serif); font-size:19px; }
+    .study-card p { margin:0; color:#77706c; font-size:13.5px; line-height:1.65; }
+
+    .projects-grid { align-items:stretch; }
+    .project-card {
+      display:flex; flex-direction:column; height:auto; min-width:0;
+      border:1px solid #e5ddd8; border-radius:12px; background:#fff;
+      box-shadow:0 10px 34px rgba(72,58,50,.055);
+      transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .project-card:hover { transform:translateY(-4px); border-color:#dacac5; box-shadow:0 16px 42px rgba(72,58,50,.09); }
+    .project-tag-row { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
+    .project-number { display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:#f4e4e7; color:#986875; font-size:11px; font-weight:850; }
+    .project-kind { color:#968c87; font-size:10.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    .project-card h3 { margin:0 0 8px; font-family:var(--serif); font-size:23px; line-height:1.15; }
+    .project-status { align-self:flex-start; margin-bottom:12px; color:#956975; font-size:10.5px; font-weight:850; text-transform:uppercase; letter-spacing:.08em; }
+    .project-card > p { margin:0 0 16px; color:#625b57; font-size:14px; line-height:1.65; }
+    .tech-list { display:flex; flex-wrap:wrap; gap:7px; margin:0 0 16px; }
+    .tech-list span { min-height:28px; padding:5px 9px; background:#faf8f7; font-size:10.5px; }
+    .project-card details { margin-top:auto; padding-top:14px; border-top:1px solid #eee8e4; }
+    .project-detail { color:#6d6561; font-size:12.5px; line-height:1.65; }
+    .project-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+    .project-actions a { display:inline-flex; align-items:center; min-height:36px; padding:0 13px; border:1px solid #ddd4cf; border-radius:999px; background:#fff; color:#6d6260; text-decoration:none; font-size:11.5px; font-weight:800; }
+    .project-actions a:hover { border-color:#d5adb5; color:#8f5d66; }
+
+    .achievement-card { background:#fff; box-shadow:0 8px 26px rgba(72,58,50,.045); }
+    .achievement-card strong { display:block; margin-bottom:10px; font-family:var(--serif); font-size:17px; }
+    .achievement-card p { margin:0; color:#77706c; font-size:13.5px; line-height:1.65; }
+
+    .contact-section { background:#f7f4f2; }
+    .contact-grid { align-items:end; }
+    .contact-grid .section-title { margin:10px 0 12px; }
+    .contact-email { display:inline-block; margin-top:20px; color:#7d5962; font-family:var(--serif); font-size:24px; text-decoration-thickness:1px; text-underline-offset:6px; }
+    .contact-meta { padding-left:28px; border-left:1px solid var(--line); color:#77706c; font-size:13px; line-height:1.9; }
+    .back-top { display:inline-block; margin-top:18px; color:#8f5d66; text-decoration:none; font-size:12px; font-weight:800; }
+    .site-footer { display:flex; align-items:center; justify-content:space-between; max-width:var(--container); min-height:76px; margin-inline:auto; padding:0 var(--gutter); border-top:1px solid var(--line); color:#918985; font-size:11.5px; }
+
+    /* New study section styles */
+    .section.reveal { opacity: 0; transform: translateY(20px); }
+    .section.reveal.is-visible { opacity: 1; transform: translateY(0); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+    .section.reveal.visible,
+    .section.reveal.is-visible { opacity:1; transform:none; }
+    .section-heading { display: flex; align-items: baseline; justify-content: space-between; }
+    .section-index { font-size: 14px; line-height: 1; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+    .section-title { margin: 0; font-size: 28px; line-height: 1.2; font-weight: 800; }
+    .section-lead { margin-top: 8px; color: #625b57; font-size: 15px; line-height: 1.6; }
+    .study-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .study-card {
+      display: flex; flex-direction: column; padding: 24px;
+      border: 1px solid #e5ded9; border-radius: 10px; background: #fff;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .study-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(72,58,50,.1); }
+    .study-card span { color: #a36f79; font-size: 10.5px; font-weight: 850; letter-spacing: .12em; }
+    .study-card h3 { margin: 12px 0 8px; font-family: var(--serif); font-size: 18px; }
+    .study-card p { margin: 0; color: #77706c; font-size: 13px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-links">
+      <a href="#home" class="active">Home</a><a href="#about">About</a>
+      <a href="#experience">Experience</a><a href="#skills">Skills</a>
+      <a href="#study">Study</a><a href="#projects">Projects</a>
+      <a href="#achievements">Achievements</a><a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="copy">
+      <p class="hero-role">Software Engineer · Visa</p>
+      <h1>Riya <em>Singh.</em></h1>
+      <p class="hero-intro">I build and debug backend and full-stack systems for payments.</p>
+      <p class="hero-support">Software engineer at Visa, working across frontend applications, backend services, databases, and engineering tools.</p>
+      <div class="hero-actions"><a class="button" href="#projects">View Projects</a><a class="button secondary" href="#about">About Me</a><a class="button secondary" href="./assets/documents/Riya_Singh_Resume.pdf" download="Riya_Singh_Resume.pdf">Download Resume</a><a class="button secondary" href="#contact">Let’s Connect</a></div>
+      <div class="social-links"><a class="social-link" href="https://github.com/Riy-a" target="_blank" rel="noreferrer noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.71 2.61 1.22 3.25.93.1-.72.39-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.16-3-.12-.29-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.67.11 2.96.72.78 1.16 1.78 1.16 3 0 4.3-2.62 5.25-5.11 5.52.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg></a><a class="social-link" href="https://www.linkedin.com/in/riya-singh-779786205" target="_blank" rel="noreferrer noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.9H4.96V9.34h2.97v9.56ZM6.45 8.03a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44ZM19.05 18.9h-2.96v-4.65c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.73H9.8V9.34h2.84v1.3h.04c.4-.75 1.36-1.55 2.8-1.55 3 0 3.57 1.97 3.57 4.53v5.28Z"/></svg></a></div>
+      <a class="hint" href="#about">Scroll to explore</a>
+    </div>
+    <div class="character-wrap">
+      <canvas id="character" width="874" height="768" role="img" aria-label="Animated Riya character"></canvas>
+    </div>
+    <div class="desk-shadow"></div>
+  </header>
+
+  <main id="main">
+    <section class="section reveal" id="about">
+      <div class="section-heading">
+        <span class="section-index">01 / ABOUT</span>
+        <div>
+          <h2 class="section-title">Engineering, with curiosity</h2>
+          <p class="section-lead">
+            A career shaped by mathematics, practical debugging, and a growing interest in reliable software.
+          </p>
+        </div>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>
+            I’m a software engineer who enjoys tracing a problem through the whole system—from the interface to the service, database, deployment layer, and the details that make an application dependable.
+          </p>
+          <p>
+            I started as a Software Engineering Intern at Visa and now work there as a full-time engineer. I’m drawn to backend and full-stack engineering, where careful system understanding and debugging turn complex requirements into useful, maintainable software.
+          </p>
+          <p>
+            Outside enterprise work, I build independent projects and keep developing my foundations in data structures, system design, and AI engineering.
+          </p>
+          <div class="education">
+            <strong>Integrated M.Sc. in Mathematics and Computing</strong>
+            <span>Birla Institute of Technology, Mesra · CGPA 8.3 · June 2025</span>
+          </div>
+        </div>
+        <div>
+          <h3 class="interest-title">What I’m building toward</h3>
+          <div class="interest-list">
+            <span>Backend Engineering</span>
+            <span>Full-Stack Development</span>
+            <span>System Design</span>
+            <span>Debugging</span>
+            <span>Data Structures &amp; Algorithms</span>
+            <span>AI &amp; LLM Engineering</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="experience">
+      <div class="section-heading">
+        <span class="section-index">02 / EXPERIENCE</span>
+        <div>
+          <h2 class="section-title">Building across the stack</h2>
+          <p class="section-lead">
+            Enterprise application engineering across development, deployment, databases, identity, and operational support.
+          </p>
+        </div>
+      </div>
+      <div class="experience-layout">
+        <div class="experience-summary">
+          <strong>Software Engineer</strong>
+          <span>Visa, Bengaluru, India</span>
+          <span class="experience-date">Jan 2022 - Present</span>
+          <div class="status ongoing">Currently working here</div>
+        </div>
+        <div class="experience-body">
+          <h3>Building Payment Solutions</h3>
+          <p>
+            At Visa, I am part of the team that develops and maintains scalable
+            payment processing systems. We work with cutting-edge technologies to
+            ensure secure and efficient transactions for our clients.
+          </p>
+          <p>
+            My role involves backend development using Node.js and MongoDB,
+            designing RESTful APIs, and collaborating with cross-functional teams
+            to deliver high-quality software solutions.
+          </p>
+          <details>
+            <summary>Key Responsibilities</summary>
+            <ul>
+              <li>Developed and maintained scalable microservices for payment processing.</li>
+              <li>Implemented RESTful APIs for seamless integration with frontend applications.</li>
+              <li>Collaborated with DevOps to deploy applications on AWS using Docker.</li>
+              <li>Participated in code reviews and contributed to team knowledge sharing.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="projects">
+      <div class="section-heading">
+        <span class="section-index">03 / PROJECTS</span>
+        <div>
+          <h2 class="section-title">Systems and applications</h2>
+          <p class="section-lead">
+            A selection of internal engineering work and independent software projects. Internal Visa work is described safely without confidential architecture.
+          </p>
+        </div>
+      </div>
+      <div class="projects-grid">
+        <article class="project-card">
+          <div class="project-tag-row">
+            <div class="project-tags">
+              <span class="project-kind">Internal · Enterprise</span>
+            </div>
+            <div class="project-number">01</div>
+          </div>
+          <h3 class="project-title">Configuration Lookup Tool</h3>
+          <span class="project-status">Delivered</span>
+          <p class="project-description">
+            Finds and presents application configuration information for faster internal investigation and support.
+          </p>
+          <div class="tech-list">
+            <span>.NET</span>
+            <span>C#</span>
+            <span>SQL Server</span>
+            <span>Angular</span>
+          </div>
+          <details>
+            <summary>Problem and contribution</summary>
+            <div class="project-detail">
+              <strong>Problem.</strong> Relevant configuration could be difficult to locate across enterprise systems.<br>
+              <strong>Contribution.</strong> Worked on lookup workflows across backend services, database access, and the user-facing application.<br>
+              <strong>Challenge.</strong> Returning useful results reliably across different configuration sources.
+            </div>
+          </details>
+        </article>
+        <article class="project-card">
+          <div class="project-tag-row">
+            <div class="project-tags">
+              <span class="project-kind">Internal · AI-assisted</span>
+            </div>
+            <div class="project-number">02</div>
+          </div>
+          <h3 class="project-title">Natural-Language Query Assistant</h3>
+          <span class="project-status">Concept &amp; Prototype</span>
+          <p class="project-description">
+            An internal assistant concept for turning natural-language requests into structured application queries.
+          </p>
+          <div class="tech-list">
+            <span>Python</span>
+            <span>FastAPI</span>
+            <span>LLM concepts</span>
+            <span>REST APIs</span>
+          </div>
+          <details>
+            <summary>Problem and contribution</summary>
+            <div class="project-detail">
+              <strong>Problem.</strong> Users needed a more approachable way to query and investigate systems.<br>
+              <strong>Contribution.</strong> Helped shape the workflow for translating questions into useful, controlled queries.<br>
+              <strong>Challenge.</strong> Keeping responses grounded, predictable, and appropriate for an internal context.
+            </div>
+          </details>
+        </article>
+        <article class="project-card">
+          <div class="project-tag-row">
+            <div class="project-tags">
+              <span class="project-kind">Internal · Platform</span>
+            </div>
+            <div class="project-number">03</div>
+          </div>
+          <h3 class="project-title">OneHub</h3>
+          <span class="project-status">Delivered</span>
+          <p class="project-description">
+            A centralized internal tools portal designed to make applications and engineering resources easier to reach.
+          </p>
+          <div class="tech-list">
+            <span>Full-stack</span>
+            <span>Enterprise identity</span>
+            <span>Internal tools</span>
+          </div>
+          <details>
+            <summary>Problem and contribution</summary>
+            <div class="project-detail">
+              <strong>Problem.</strong> Internal tools and resources can be fragmented across teams.<br>
+              <strong>Contribution.</strong> Worked on the portal and supporting engineering workflows.<br>
+              <strong>Challenge.</strong> Designing a simple entry point while preserving secure access and operational boundaries.
+            </div>
+          </details>
+        </article>
+        <article class="project-card">
+          <div class="project-tag-row">
+            <div class="project-tags">
+              <span class="project-kind">Identity · Design</span>
+            </div>
+            <div class="project-number">04</div>
+          </div>
+          <h3 class="project-title">OneHub SSO Design</h3>
+          <span class="project-status">Design &amp; Integration</span>
+          <p class="project-description">
+            Identity and sign-on design work for a unified internal access experience.
+          </p>
+          <div class="tech-list">
+            <span>OAuth 2.0</span>
+            <span>OpenID Connect</span>
+            <span>TLS</span>
+            <span>Secrets management</span>
+          </div>
+          <details>
+            <summary>Problem and contribution</summary>
+            <div class="project-detail">
+              <strong>Problem.</strong> Multiple internal applications benefit from consistent, secure access.<br>
+              <strong>Contribution.</strong> Worked through sign-on design considerations and integration patterns.<br>
+              <strong>Challenge.</strong> Balancing usability, trust boundaries, and enterprise security requirements.
+            </div>
+          </details>
+        </article>
+        <article class="project-card">
+          <div class="project-tag-row">
+            <div class="project-tags">
+              <span class="project-kind">Internal · Operations</span>
+            </div>
+            <div class="project-number">05</div>
+          </div>
+          <h3 class="project-title">Reference &amp; Automation Hub</h3>
+          <span class="project-status">Ongoing</span>
+          <p class="project-description">
+            A conceptual internal reference and automation space for engineering procedures and repeatable operational tasks.
+          </p>
+          <div class="tech-list">
+            <span>PowerShell</span>
+            <span>Jenkins</span>
+            <span>Git</span>
+            <span>IIS</span>
+          </div>
+          <details>
+            <summary>Problem and contribution</summary>
+            <div class="project-detail">
+              <strong>Problem.</strong> Repeated operational work and environment upgrades benefit from clear references and automation.<br>
+              <strong>Contribution.</strong> Developed scripts and supported troubleshooting for upgrades and security remediation.<br>
+              <strong>Challenge.</strong> Producing repeatable work in complex enterprise environments.
+            </div>
+          </details>
+        </article>
+        <article class="project-card">
+          <div class="project-tag-row">
+            <div class="project-tags">
+              <span class="project-kind">Independent · Mobile</span>
+            </div>
+            <div class="project-number">06</div>
+          </div>
+          <h3 class="project-title">Obliviate</h3>
+          <span class="project-status">Repository</span>
+          <p class="project-description">
+            A mobile application designed to assist people living with Alzheimer’s and their caregivers.
+          </p>
+          <div class="tech-list">
+            <span>Flutter</span>
+            <span>Dart</span>
+            <span>Firebase</span>
+          </div>
+          <details>
+            <summary>View technical details</summary>
+            <div class="project-detail">Built around daily routine support and practical caregiver workflows.</div>
+          </details>
+          <div class="project-actions">
+            <a href="https://github.com/Riy-a/Obliviate" target="_blank" rel="noreferrer noopener">GitHub ↗</a>
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-tag-row">
+            <div class="project-tags">
+              <span class="project-kind">Independent · Web</span>
+            </div>
+            <div class="project-number">07</div>
+          </div>
+          <h3 class="project-title">EduEscapes</h3>
+          <span class="project-status">Repository</span>
+          <p class="project-description">
+            A web application for collecting and managing student trip information.
+          </p>
+          <div class="tech-list">
+            <span>PHP</span>
+            <span>CSS</span>
+            <span>XAMPP</span>
+            <span>MySQL</span>
+          </div>
+          <details>
+            <summary>View technical details</summary>
+            <div class="project-detail">A form-based workflow for collecting and storing student trip submissions in MySQL.</div>
+          </details>
+          <div class="project-actions">
+            <a href="https://github.com/Riy-a/EduEscapes" target="_blank" rel="noreferrer noopener">GitHub ↗</a>
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-tag-row">
+            <div class="project-tags">
+              <span class="project-kind">Independent · Frontend</span>
+            </div>
+            <div class="project-number">08</div>
+          </div>
+          <h3 class="project-title">Weather Spark</h3>
+          <span class="project-status">Live Demo</span>
+          <p class="project-description">
+            A React weather application that retrieves city forecasts through the OpenWeather API.
+          </p>
+          <div class="tech-list">
+            <span>React</span>
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>OpenWeather API</span>
+          </div>
+          <details>
+            <summary>View technical details</summary>
+            <div class="project-detail">An interactive city lookup and weather display experience using the OpenWeather API.</div>
+          </details>
+          <div class="project-actions">
+            <a href="https://prep-22-jul-prep-1-project.netlify.app/" target="_blank" rel="noreferrer noopener">Live demo ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal" id="study">
+      <div class="section-heading">
+        <span class="section-index">04 / STUDY</span>
+        <div>
+          <h2 class="section-title">Continuing the foundations</h2>
+          <p class="section-lead">
+            Focused areas of ongoing study alongside professional software engineering
+            work.
+          </p>
+        </div>
+      </div>
+      <div class="study-grid">
+        <article class="study-card">
+          <span>01 / FOUNDATIONS</span>
+          <h3>Data Structures &amp; Algorithms</h3>
+          <p>
+            Building repeatable problem-solving skills through core structures,
+            complexity, and implementation.
+          </p>
+        </article>
+        <article class="study-card">
+          <span>02 / ARCHITECTURE</span>
+          <h3>System Design</h3>
+          <p>
+            Studying scalable service boundaries, data flows, reliability, and
+            operational trade-offs.
+          </p>
+        </article>
+        <article class="study-card">
+          <span>03 / ENGINEERING</span>
+          <h3>Backend Engineering</h3>
+          <p>
+            Developing stronger foundations in APIs, databases, enterprise
+            integrations, and maintainable services.
+          </p>
+        </article>
+        <article class="study-card">
+          <span>04 / EMERGING</span>
+          <h3>AI &amp; LLM Engineering</h3>
+          <p>
+            Exploring grounded AI-assisted workflows, controlled retrieval, and
+            practical software integration.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal" id="contact">
+      <div class="section-heading">
+        <span class="section-index">05 / CONTACT</span>
+        <div>
+          <h2 class="section-title">Get in touch</h2>
+          <p class="section-lead">
+            I’d love to hear from you! Whether you have a question or just want to
+            connect, feel free to reach out.
+          </p>
+        </div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <a href="mailto:example@email.com" class="contact-email">example@email.com</a>
+          <div class="contact-meta">
+            <div>Software Engineer at Visa</div>
+            <div>Bengaluru, India</div>
+          </div>
+        </div>
+        <a href="#home" class="back-top">Back to top</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>© 2023 Riya Singh. All rights reserved.</div>
+    <div class="social-links">
+      <a href="#" class="social-link" aria-label="LinkedIn">
+        <svg>...</svg>
+      </a>
+      <a href="#" class="social-link" aria-label="GitHub">
+        <svg>...</svg>
+      </a>
+      <a href="#" class="social-link" aria-label="Twitter">
+        <svg>...</svg>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const nav = document.querySelector('.nav-links');
+      nav.innerHTML = `
+        <a href="#home" class="active">Home</a><a href="#about">About</a>
+        <a href="#experience">Experience</a><a href="#skills">Skills</a>
+        <a href="#study">Study</a><a href="#projects">Projects</a>
+        <a href="#achievements">Achievements</a><a href="#contact">Contact</a>`;
+
+      document.querySelector('.hero').innerHTML = `
+        <section class="copy" aria-label="Introduction">
+          <p class="hero-role">Software Engineer · Visa</p>
+          <h1>Riya <em>Singh.</em></h1>
+          <p class="hero-intro">I build and debug backend and full-stack systems for payments.</p>
+          <p class="hero-support">Software engineer at Visa, working across frontend applications, backend services, databases, and engineering tools.</p>
+          <div class="hero-actions"><a class="button" href="#projects">View Projects</a><a class="button secondary" href="#about">About Me</a><a class="button secondary" href="./assets/documents/Riya_Singh_Resume.pdf" download="Riya_Singh_Resume.pdf">Download Resume</a><a class="button secondary" href="#contact">Let’s Connect</a></div>
+          <div class="social-links"><a class="social-link" href="https://github.com/Riy-a" target="_blank" rel="noreferrer noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.71 2.61 1.22 3.25.93.1-.72.39-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.16-3-.12-.29-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.67.11 2.96.72.78 1.16 1.78 1.16 3 0 4.3-2.62 5.25-5.11 5.52.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg></a><a class="social-link" href="https://www.linkedin.com/in/riya-singh-779786205" target="_blank" rel="noreferrer noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.9H4.96V9.34h2.97v9.56ZM6.45 8.03a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44ZM19.05 18.9h-2.96v-4.65c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.73H9.8V9.34h2.84v1.3h.04c.4-.75 1.36-1.55 2.8-1.55 3 0 3.57 1.97 3.57 4.53v5.28Z"/></svg></a></div>
+      <a class="hint" href="#about">Scroll to explore</a>
+        </section>
+        <div class="character-wrap"><canvas id="character" width="874" height="768" role="img" aria-label="Animated Riya character"></canvas></div>`;
+      document.querySelector('.hero').id = 'home';
+
+      const about = document.querySelector('#about');
+      about.querySelector('.section-heading').innerHTML = `<span class="section-index">01 / ABOUT</span><div><h2 class="section-title">Engineering, with curiosity</h2><p class="section-lead">A career shaped by mathematics, practical debugging, and a growing interest in reliable software.</p></div>`;
+      about.querySelector('.about-grid').innerHTML = `<div class="about-copy"><p>I’m a software engineer who enjoys tracing a problem through the whole system—from the interface to the service, database, deployment layer, and the details that make an application dependable.</p><p>I started as a Software Engineering Intern at Visa and now work there as a full-time engineer. I’m drawn to backend and full-stack engineering, where careful system understanding and debugging turn complex requirements into useful, maintainable software.</p><p>Outside enterprise work, I build independent projects and keep developing my foundations in data structures, system design, and AI engineering.</p><div class="education"><strong>Integrated M.Sc. in Mathematics and Computing</strong><span>Birla Institute of Technology, Mesra · CGPA 8.3 · June 2025</span></div></div><div><h3 class="interest-title">What I’m building toward</h3><div class="interest-list"><span>Backend Engineering</span><span>Full-Stack Development</span><span>System Design</span><span>Debugging</span><span>Data Structures &amp; Algorithms</span><span>AI &amp; LLM Engineering</span></div></div>`;
+
+      const exp = document.querySelector('#experience');
+      exp.querySelector('.section-heading').innerHTML = `<span class="section-index">02 / EXPERIENCE</span><div><h2 class="section-title">Building across the stack</h2><p class="section-lead">Enterprise application engineering across development, deployment, databases, identity, and operational support.</p></div>`;
+      exp.querySelector('.experience-layout').innerHTML = `<aside class="experience-summary"><strong>Visa</strong><span>June 2025 — Present<br>Bengaluru, India</span></aside><div class="timeline"><article class="experience-item"><div class="experience-date">June 2025 — Present</div><div class="experience-body"><div class="experience-meta-row"><h3>Software Engineer</h3><span class="status ongoing">Ongoing</span></div><div class="experience-place">Visa · Bengaluru, India</div><p class="visa-description">As a Software Engineer at Visa, I work on modernising legacy payment and ATM management systems, building full-stack applications, and integrating enterprise platforms. I have contributed to rewriting legacy ATM applications using <strong>React</strong>, <strong>TypeScript</strong>, <strong>.NET</strong>, and <strong>PostgreSQL</strong>, developing key functionalities across frontend and backend layers. I have also worked on Tandem and Open Systems integration, data replication, and troubleshooting across enterprise environments.</p><details><summary>Selected engineering contributions</summary><div class="work-list"><span>ATM management application rewrite</span><span>Configuration lookup tool</span><span>Natural-language query assistant</span><span>OneHub internal tools portal</span><span>Single sign-on design</span><span>Windows Server upgrade troubleshooting</span><span>Security upgrade campaign</span><span>.NET vulnerability remediation</span><span>SQL and database work</span><span>Engineering automation scripts</span></div></details></div></article><article class="experience-item"><div class="experience-date">May 2024 — July 2024</div><div class="experience-body"><div class="experience-meta-row"><h3>Software Engineering Intern</h3><span class="status">Completed</span></div><div class="experience-place">Visa · Bengaluru, India</div><p>Built a configuration reporting workflow across SQL data, customized .NET APIs, and Angular components.</p><details><summary>Technical contributions</summary><ul><li>Developed automated client configuration reporting using SQL Server stored procedures.</li><li>Exposed configuration data through customized .NET APIs.</li><li>Built Angular UI components and integrated them with .NET APIs and database procedures.</li></ul></details></div></article><article class="experience-item"><div class="experience-date">July 2022 — August 2022</div><div class="experience-body"><div class="experience-meta-row"><h3>MLH Fellow</h3><span class="status">Completed</span></div><div class="experience-place">Major League Hacking · Global, remote</div><p>Collaborated through GitHub issues and repositories while shipping web and data visualization features.</p><details><summary>Technical contributions</summary><ul><li>Improved a weather application with map visualization and geolocation.</li><li>Built a Pod Portfolio using Jekyll, Ruby, HTML, and CSS.</li></ul></details></div></article></div>`;
+
+      let skills = document.querySelector('#skills');
+      if (!skills) {
+        skills = document.createElement('section');
+        skills.id = 'skills'; skills.className = 'section reveal alt';
+        skills.innerHTML = `<div class="section-heading"><span class="section-index">03 / SKILLS</span><div><h2 class="section-title">A practical engineering toolkit</h2><p class="section-lead">Focused across application development, enterprise systems, databases, automation, and dependable delivery.</p></div></div><div class="skills-grid"><article class="skill-group"><strong>Languages &amp; Frameworks</strong><div><span>C#</span><span>.NET</span><span>JavaScript</span><span>Python</span><span>Java</span><span>Flutter</span><span>Dart</span><span>Angular</span><span>React</span></div></article><article class="skill-group"><strong>Systems &amp; Data</strong><div><span>SQL Server</span><span>MySQL</span><span>REST APIs</span><span>Firebase</span><span>System Design</span><span>DSA</span></div></article><article class="skill-group"><strong>Delivery &amp; Operations</strong><div><span>Git</span><span>GitHub</span><span>Jenkins</span><span>PowerShell</span><span>IIS</span><span>Windows Server</span><span>OAuth 2.0</span><span>OIDC</span></div></article></div>`;
+        document.querySelector('#study').before(skills);
+      }
+
+      let achievements = document.querySelector('#achievements');
+      if (!achievements) {
+        achievements = document.createElement('section');
+        achievements.id = 'achievements'; achievements.className = 'section reveal alt';
+        achievements.innerHTML = `<div class="section-heading"><span class="section-index">05 / ACHIEVEMENTS</span><div><h2 class="section-title">Progress, made concrete</h2><p class="section-lead">Verified milestones from the work documented in this portfolio.</p></div></div><div class="achievement-grid"><article class="achievement-card"><strong>MLH Fellowship</strong><p>Selected as one of 30 fellows from a pool of more than 5,000 applicants.</p></article><article class="achievement-card"><strong>Smart India Internal Hackathon</strong><p>Ranked among the top 10 college teams out of 40+ participating teams.</p></article><article class="achievement-card"><strong>IEEE Mega Project</strong><p>Placed within the top 5 ranks out of 40+ participating projects.</p></article></div>`;
+        document.querySelector('#contact').before(achievements);
+      }
+
+      const contact = document.querySelector('#contact');
+      if (contact) {
+        contact.innerHTML = `<div class="contact-grid"><div><span class="section-index">06 / CONTACT</span><h2 class="section-title">Let’s build something useful.</h2><p class="section-lead">Open to conversations about software engineering, backend systems, full-stack products, and thoughtful debugging.</p><a class="contact-email" href="mailto:riyasingh6392@gmail.com">riyasingh6392@gmail.com</a></div><div class="contact-meta">Bengaluru, India<br>Software Engineer at Visa<br><a href="#home" class="back-top">Back to top ↑</a></div></div>`;
+      }
+
+      document.querySelector('.site-footer').innerHTML = `<span>© 2027 Riya Singh</span><span>Built with care, curiosity, and a little personality.</span>`;
+
+      const canvas = document.querySelector('#character');
+      const ctx = canvas?.getContext('2d');
+      const sheet = new Image();
+      const frameWidth = 437;
+      const frameHeight = 384;
+      const frameCount = 9;
+      const frameOrder = [3, 0, 1, 2, 4, 5, 6, 7, 8];
+      let targetFrame = 1;
+      let currentFrame = 1;
+      let animationFrame;
+
+      function resizeCanvas() {
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.round(rect.width * dpr));
+        canvas.height = Math.max(1, Math.round(rect.width * frameHeight / frameWidth * dpr));
+        drawFrame();
+      }
+
+      function drawFrame() {
+        if (!canvas || !ctx || !sheet.complete) return;
+        const position = Math.max(0, Math.min(frameCount - 1, Math.round(currentFrame)));
+        const sourceFrame = frameOrder[position];
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(sheet, sourceFrame * frameWidth, 0, frameWidth, frameHeight, 0, 0, canvas.width, canvas.height);
+      }
+
+      function animate() {
+        currentFrame += (targetFrame - currentFrame) * 0.14;
+        if (Math.abs(targetFrame - currentFrame) < 0.02) currentFrame = targetFrame;
+        drawFrame();
+        animationFrame = requestAnimationFrame(animate);
+      }
+
+      sheet.onload = () => {
+        resizeCanvas();
+        if (!animationFrame) animate();
+      };
+      sheet.src = './assets/images/character-sprite-sheet.png';
+
+      window.addEventListener('resize', resizeCanvas, { passive: true });
+      document.addEventListener('pointermove', event => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const hero = document.querySelector('.hero');
+        if (!hero) return;
+        const rect = hero.getBoundingClientRect();
+        const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+        const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+        const horizontal = Math.round(x * 8);
+        if (y < 0.42) targetFrame = Math.max(1, Math.min(4, horizontal * 0.5));
+        else if (y > 0.72) targetFrame = Math.max(5, Math.min(8, horizontal));
+        else targetFrame = Math.max(0, Math.min(8, horizontal));
+      }, { passive: true });
+
+      document.addEventListener('pointerleave', () => { targetFrame = 1; }, { passive: true });
+
+      const navLinks = [...nav.querySelectorAll('a')];
+      const revealTargets = document.querySelectorAll('.reveal');
+      revealTargets.forEach(element => element.classList.add('visible'));
+
+      const sectionObserver = new IntersectionObserver(entries => {
+        const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!visible) return;
+        navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${visible.target.id}`));
+      }, { rootMargin: '-20% 0px -65% 0px', threshold: [0.05, 0.25, 0.5] });
+      navLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean).forEach(section => sectionObserver.observe(section));
+    })();
+  </script>
+</body>
+</html>
